@@ -51,7 +51,7 @@
   </dependencies>
 
   <build>
-    <!-- Always target/app.jar, so the Dockerfile and Jenkinsfile don't depend on the version. -->
+    <!-- Always target/app.jar, so the Jenkinsfile does not depend on the version. -->
     <finalName>app</finalName>
     <plugins>
       <plugin>

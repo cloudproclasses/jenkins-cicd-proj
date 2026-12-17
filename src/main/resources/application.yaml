@@ -35,7 +35,7 @@ management:
     java:
       enabled: true
 
-# Shown at /actuator/info. APP_VERSION and APP_COMMIT are set at image build time by Jenkins.
+# Shown at /actuator/info. Optionally set APP_VERSION and APP_COMMIT environment variables when starting the app.
 info:
   app:
     name: ${spring.application.name}

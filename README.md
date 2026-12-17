@@ -40,20 +40,12 @@ curl -X POST http://localhost:8080/api/v1/products -H 'Content-Type: application
 
 ## Run it locally
 
-Needs JDK 25 and Maven 3.9+ (or only Docker, see below).
+Needs JDK 25 and Maven 3.9+.
 
 ```sh
 mvn spring-boot:run              # http://localhost:8080
 mvn test                         # unit tests
 mvn verify                       # unit + integration tests + coverage check
-```
-
-With Docker only:
-
-```sh
-docker run --rm -v "$PWD":/src -w /src maven:3.9-eclipse-temurin-25 mvn -B package
-docker build -t catalog-service .
-docker run --rm -p 8080:8080 catalog-service
 ```
 
 ## Project layout
@@ -70,8 +62,6 @@ src/main/resources/
   static/                          the web page (HTML, CSS, JS)
 src/test/java/                     unit tests (*Test) and integration tests (*IT)
 Jenkinsfile                        the CI/CD pipeline: Build, Test, Deploy to EC2
-Dockerfile                         optional: run the app as a container
-deploy/                            optional: Docker-based server deployment, not used by the Jenkinsfile
 ```
 
 ## The Jenkins pipeline
