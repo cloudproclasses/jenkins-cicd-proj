@@ -1,0 +1,3 @@
+# Only the built jar is needed in the Docker build context.
+*
+!target/app.jar

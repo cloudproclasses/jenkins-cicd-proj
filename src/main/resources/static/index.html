@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Catalog</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <strong>Product Catalog</strong>
+        <span class="release">
+          <span id="status" class="dot" title="checking"></span>
+          <span id="version">version –</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Students: change this text, push, and let Jenkins deploy it. -->
+      <h1>Catalog service</h1>
+      <p class="lead">A Spring Boot app built, tested and deployed by a Jenkins pipeline.</p>
+
+      <section class="card">
+        <h2>Products</h2>
+        <table>
+          <thead>
+            <tr><th>SKU</th><th>Name</th><th class="num">Price</th><th class="num">Stock</th><th></th></tr>
+          </thead>
+          <tbody id="products">
+            <tr><td colspan="5" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Add a product</h2>
+        <form id="add-form" novalidate>
+          <label>SKU <input name="sku" required placeholder="HD-500" /></label>
+          <label>Name <input name="name" required placeholder="Headphones" /></label>
+          <label>Price <input name="price" required type="number" min="0" step="0.01" placeholder="59.99" /></label>
+          <label>Stock <input name="stock" required type="number" min="0" step="1" placeholder="10" /></label>
+          <button type="submit">Add</button>
+        </form>
+        <p id="form-error" class="error" role="alert"></p>
+      </section>
+
+      <footer class="muted">
+        API: <a href="/api/v1/products">/api/v1/products</a> ·
+        <a href="/actuator/health">health</a> ·
+        <a href="/actuator/info">info</a> ·
+        <span id="commit"></span>
+      </footer>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+# Every setting can be overridden with an environment variable, e.g. SERVER_PORT=9090.
+spring:
+  application:
+    name: catalog-service
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    # Graceful shutdown: how long in-flight requests get to finish on SIGTERM.
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+  compression:
+    enabled: true
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      # /actuator/health/liveness and /actuator/health/readiness
+      probes:
+        enabled: true
+      show-details: never
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+
+# Shown at /actuator/info. APP_VERSION and APP_COMMIT are set at image build time by Jenkins.
+info:
+  app:
+    name: ${spring.application.name}
+    version: ${APP_VERSION:dev}
+    commit: ${APP_COMMIT:local}
+
+catalog:
+  seed-sample-data: true
